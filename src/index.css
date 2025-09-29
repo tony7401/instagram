@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.underline-solid-button {
+  font-weight: 550;
+}
+.underline-solid-button:hover {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+}
