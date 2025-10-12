@@ -5,11 +5,19 @@ import Homeright from "./Homeright";
 
 const Home = () => {
   return (
-    <div className="grid grid-cols-[250px_minmax(700px,1fr)_500px] h-screen gap-4">
-      <HomeLeft className="border-r-2 border-gray-300" />
-      <div className="ml-[350px] grid grid-cols-[1fr_500px] gap-[80px]">
-        <HomeMiddle />
-        <Homeright />
+    <div className="flex">
+      {/* HomeLeft는 fixed이므로 그냥 렌더 */}
+      <HomeLeft />
+
+      {/* 가운데 + 오른쪽 영역 */}
+      <div className="flex flex-1 ml-[318px] gap-4">
+        {/* ml-[318px]는 HomeLeft width + padding 고려 */}
+        <div className="flex-1 overflow-y-auto border-l border-gray-300">
+          <HomeMiddle />
+        </div>
+        <div className="w-[500px]">
+          <Homeright />
+        </div>
       </div>
     </div>
   );

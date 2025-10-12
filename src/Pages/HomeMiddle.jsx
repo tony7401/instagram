@@ -1,99 +1,67 @@
 import React, { useState } from "react";
 import Rabbit from "../assets/Rabbit.png";
 import YummyProfile from "../assets/YummyProfile.jpg";
-import { Bookmark, Ellipsis, Heart, MessageCircle, Send } from "lucide-react";
-import EllipsisModal from "./EllipsisModal";
-import { useNavigate } from "react-router-dom";
+import PostCard from "./PostCard";
+import Story1 from "../assets/Story1.jpeg";
+import Story2 from "../assets/Story2.jpeg";
+import Story3 from "../assets/Story3.jpeg";
+import Story4 from "../assets/Story4.jpeg";
+import Story5 from "../assets/Story5.jpeg";
 
 const HomeMiddle = () => {
-  const [like, setLike] = useState(false);
-  const [store, setStore] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-
-  const heartButtonHandler = () => {
-    setLike((prev) => !prev);
-  };
-
-  const bookmarkButtonHandler = () => {
-    setStore((prev) => !prev);
+  const stories = [
+    { id: 1, img: Story1, userName: "탄지로" },
+    { id: 2, img: Story2, userName: "네즈코" },
+    { id: 3, img: Story3, userName: "무이치로" },
+    { id: 4, img: Story4, userName: "렌코쿠" },
+    { id: 5, img: Story5, userName: "아카자" },
+  ];
+  const [clickedStories, setClickedStories] = useState([]);
+  const toggleStory = (id) => {
+    setClickedStories((prev) =>
+      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]
+    );
   };
 
   return (
-    <div className="flex justify-center pt-10 h-screen">
-      {/* 컨텐츠 전체를 세로로 쌓기 */}
-      <div className="flex flex-col items-center gap-10">
-        {/* 스토리 영역 */}
-        <div className="flex flex-row gap-6">
-          <div className="w-[100px] h-[100px] bg-gray-300 rounded-full flex items-center justify-center">
-            스토리1
-          </div>
-          <div className="w-[100px] h-[100px] bg-gray-300 rounded-full flex items-center justify-center">
-            스토리2
-          </div>
-          <div className="w-[100px] h-[100px] bg-gray-300 rounded-full flex items-center justify-center">
-            스토리3
-          </div>
-          <div className="w-[100px] h-[100px] bg-gray-300 rounded-full flex items-center justify-center">
-            스토리4
-          </div>
-          <div className="w-[100px] h-[100px] bg-gray-300 rounded-full flex items-center justify-center">
-            스토리5
-          </div>
-          <div className="w-[100px] h-[100px] bg-gray-300 rounded-full flex items-center justify-center">
-            스토리6
-          </div>
-        </div>
-
-        {/* 게시글 영역 */}
-        <div className="flex flex-col gap-5">
-          <div className="flex flex-row items-center gap-2">
-            <img
-              src={YummyProfile}
-              alt="프로필 사진"
-              className="w-[32px] h-[32px] rounded-full"
-            />
-            <div className="flex flex-row  gap-3">
-              <p className="font-semibold">yummnmm2</p>
-              <p className="text-gray-400"> • 4시간</p>
-            </div>
-            <button onClick={() => setIsOpen(true)} className="flex ml-auto">
-              <Ellipsis />
+    <div className="flex flex-col items-center gap-10 p-4 w-full">
+      {/* 스토리 */}
+      <div className="flex gap-6 mb-6">
+        {stories.map((story) => {
+          const isClicked = clickedStories.includes(story.id);
+          return (
+            <button
+              className="flex flex-col items-center justify-center flex-shrink-0 cursor-pointer"
+              key={story.id}
+              onClick={() => toggleStory(story.id)}
+            >
+              <div>
+                <div
+                  key={story.id}
+                  className={`rounded-full border-4 ${
+                    isClicked ? "border-gray-300" : "border-pink-500"
+                  }`}
+                >
+                  <img
+                    src={story.img}
+                    alt={story.userName}
+                    className="w-20 h-20  rounded-full"
+                  />
+                </div>
+                {story.userName}
+              </div>
             </button>
-          </div>
-          <img
-            src={Rabbit}
-            alt="토끼"
-            className="w-[468px] h-[622px] object-cover"
-          />
-          {like && (
-            <div className="flex flex-row -m-2">
-              <p className="text-red-400">yummnmm2</p>님이 좋아요를 눌렀습니다
-            </div>
-          )}
-
-          {/* 코멘트 칸 */}
-          <div className="flex flex-row gap-5 -mt-2">
-            <button onClick={heartButtonHandler}>
-              <Heart
-                fill={like ? "red" : "none"}
-                stroke={like ? "red" : "black"}
-                className="w-[30px] h-[30px] object-cover "
-              />
-            </button>
-            <MessageCircle className="w-[30px] h-[30px] object-cover " />
-            <Send className="w-[30px] h-[30px] object-cover " />
-            <button className="flex ml-auto" onClick={bookmarkButtonHandler}>
-              <Bookmark
-                className="w-[30px] h-[30px] object-cover "
-                fill={store ? "black" : "none"}
-              />
-            </button>
-          </div>
-        </div>
+          );
+        })}
       </div>
 
-      {/* EllipsisModal 조건부 렌더링 */}
-      {isOpen && <EllipsisModal onClose={() => setIsOpen(false)} />}
+      {/* 게시글 */}
+      <PostCard
+        profileImg={YummyProfile}
+        userName="yummnmm2"
+        time="4시간"
+        postImg={Rabbit}
+      />
     </div>
   );
 };

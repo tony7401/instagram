@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import ReigsterModal from "./ReigsterModal";
+import ReigsterModal from "./Modal/ReigsterModal";
 
 const RegisterPageInput = () => {
   const [id, setId] = useState("");

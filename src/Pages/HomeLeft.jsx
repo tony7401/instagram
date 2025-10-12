@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import SearchBox from "./SearchBox";
-import TextAlignJustifyModal from "./TextAlignJustifyModal";
+import TextAlignJustifyModal from "./Modal/TextAlignJustifyModal";
 const HomeLeft = ({ className }) => {
   const [searchShow, setSearchShow] = useState(false);
   const [moreShow, setMoreShow] = useState(false);
