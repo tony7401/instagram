@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Bookmark, Ellipsis, Heart, MessageCircle, Send } from "lucide-react";
 import MessageCircleModal from "./Modal/MessageCircleModal";
 import EllipsisModal from "./Modal/EllipsisModal";
@@ -9,6 +9,21 @@ const PostCard = ({ profileImg, userName, time, postImg }) => {
   const [commentOpen, setCommentOpen] = useState(false);
   const [saved, setSaved] = useState(false);
   const [isEllipsisOpen, setIsEllipsisOpen] = useState(false);
+  // 댓글창 상태 관리 댓글 불러오기
+  const [comments, setComments] = useState(() => {
+    const saved = localStorage.getItem("commentList");
+    return saved
+      ? JSON.parse(saved)
+      : [
+          { user: "user1", text: "귀여워요!" },
+          { user: "user2", text: "좋아요" },
+        ];
+  });
+
+  // 댓글 바뀔 때마다 localStorage에 저장
+  useEffect(() => {
+    localStorage.setItem("commentList", JSON.stringify(comments));
+  }, [comments]);
 
   const toggleLike = () => {
     setLiked((prev) => !prev);
@@ -74,10 +89,8 @@ const PostCard = ({ profileImg, userName, time, postImg }) => {
           imageSrc={postImg}
           userName={userName}
           profileImg={profileImg}
-          comments={[
-            { user: "user1", text: "귀여워요!" },
-            { user: "user2", text: "좋아요" },
-          ]}
+          comments={comments}
+          setComments={setComments}
         />
       )}
       {isEllipsisOpen && (
